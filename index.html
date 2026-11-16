@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122d49">
+  <meta name="description" content="以程式碼、invariant 與推演練習，學會 C++ 並行、物件設計與即時系統的面試核心觀念。">
+  <title>C++ Systems Interview Lab｜系統面試實作課</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/course.js"></script>
+  <script defer src="assets/state.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到課程內容</a>
+  <header class="mobile-header">
+    <a href="#roadmap">C++ Systems Lab</a>
+    <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">課程目錄</button>
+  </header>
+  <aside id="sidebar" class="sidebar" aria-label="課程導覽">
+    <a class="brand" href="#roadmap"><span class="brand-mark" aria-hidden="true">{ }</span><span>C++ Systems<br><strong>Interview Lab</strong></span></a>
+    <p class="sidebar-description">從程式推理，到清楚作答。</p>
+    <a class="overview-link" href="#roadmap">學習路線與使用方式</a>
+    <div class="progress-block"><div><span>完成練習</span><strong id="progress-text">0 / 12</strong></div><progress id="course-progress" max="12" value="0" aria-label="完成課程數"></progress><small>完成勾選是自己的學習紀錄。</small></div>
+    <nav id="lesson-nav" aria-label="依序學習"></nav>
+    <div class="sidebar-bottom"><a href="#sources">教材來源與版本</a><span>本機閱讀 · C++17 · 繁體中文</span></div>
+  </aside>
+  <div class="page">
+    <header class="topbar"><span id="breadcrumb">學習路線</span><div><button id="interview-toggle" aria-pressed="false">口述練習模式</button><a href="README.md" class="readme-link">使用說明</a></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="page-footer"><span>先定義合約，再證明操作。</span><a href="#sources">來源、授權與驗證範圍</a></footer>
+  </div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">本頁的逐課導覽需要 JavaScript。可直接閱讀 content/lessons.json、README.md 和 exercises/ 下的程式碼。</p></noscript>
+</body>
+</html>

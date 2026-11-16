@@ -1,0 +1,15 @@
+[submodule "upstream/ccia"]
+	path = upstream/ccia
+	url = https://github.com/anthonywilliams/ccia_code_samples.git
+[submodule "upstream/ostep-code"]
+	path = upstream/ostep-code
+	url = https://github.com/remzi-arpacidusseau/ostep-code.git
+[submodule "upstream/real-time-cpp"]
+	path = upstream/real-time-cpp
+	url = https://github.com/ckormanyos/real-time-cpp.git
+[submodule "upstream/tlpi-dist"]
+	path = upstream/tlpi-dist
+	url = https://github.com/bradfa/tlpi-dist.git
+[submodule "upstream/tmplbook"]
+	path = upstream/tmplbook
+	url = https://github.com/mpoullet/tmplbook.git

@@ -1,0 +1,47 @@
+[
+  {
+    "key": "ccia",
+    "title": "C++ Concurrency in Action, 2nd ed.",
+    "repo": "anthonywilliams/ccia_code_samples",
+    "provenance": "作者官方",
+    "license": "Boost Software License 1.0；見 upstream README",
+    "commit": "6e7ae1d66dbd2e8f1ad18a5cf5c6d25a37b92388",
+    "url": "https://github.com/anthonywilliams/ccia_code_samples"
+  },
+  {
+    "key": "ostep-code",
+    "title": "Operating Systems: Three Easy Pieces",
+    "repo": "remzi-arpacidusseau/ostep-code",
+    "provenance": "作者官方",
+    "license": "依各檔案與作者說明；未替上游重新授權",
+    "commit": "ba628e3dd929389dcd78c933d330dd5e70ddca85",
+    "url": "https://github.com/remzi-arpacidusseau/ostep-code"
+  },
+  {
+    "key": "real-time-cpp",
+    "title": "Real-Time C++, 4th ed. companion",
+    "repo": "ckormanyos/real-time-cpp",
+    "provenance": "作者官方",
+    "license": "主要為 Boost 1.0；部分檔案有其他授權，見各檔案",
+    "commit": "7cedfc1d7440e375e14b6e7e0b0a4a9fa6b12d5a",
+    "url": "https://github.com/ckormanyos/real-time-cpp"
+  },
+  {
+    "key": "tlpi-dist",
+    "title": "The Linux Programming Interface",
+    "repo": "bradfa/tlpi-dist",
+    "provenance": "第三方 distribution repo",
+    "license": "完整程式 GPLv3+；library LGPLv3+，見各檔案",
+    "commit": "a00ffc86b77ef407792a9bbd87f39326ba6dd481",
+    "url": "https://github.com/bradfa/tlpi-dist"
+  },
+  {
+    "key": "tmplbook",
+    "title": "C++ Templates — The Complete Guide, 2nd ed.",
+    "repo": "mpoullet/tmplbook",
+    "provenance": "第三方書籍範例 repo",
+    "license": "個人／教育用途依 README 授權；商用另需出版社許可",
+    "commit": "bebb71d7fa5aa7771a99339d96a94389466551fc",
+    "url": "https://github.com/mpoullet/tmplbook"
+  }
+]

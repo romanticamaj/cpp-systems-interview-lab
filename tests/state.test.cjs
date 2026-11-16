@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const { createProgress } = require('../assets/state.js');
+const ids = ['01', '02'];
+const store = { data: null, getItem() { return this.data; }, setItem(k, v) { this.data = v; } };
+let state = createProgress(store, ids);
+assert.deepEqual(state.completed(), []);
+state.set('01', true);
+assert.deepEqual(createProgress(store, ids).completed(), ['01']);
+state.set('01', false); assert.deepEqual(state.completed(), []);
+store.data = '{broken'; assert.deepEqual(createProgress(store, ids).completed(), []);
+store.data = JSON.stringify(['01', 'unknown', '01', 2]);
+assert.deepEqual(createProgress(store, ids).completed(), ['01']);
+state = createProgress({ getItem() { throw Error('denied'); }, setItem() { throw Error('denied'); } }, ids);
+state.set('02', true); assert.deepEqual(state.completed(), ['02']); assert.equal(state.available(), false);
+state.set('unknown', true); assert.deepEqual(state.completed(), ['02']);
+console.log('state: persistence, corrupt data, denied storage and unknown ids passed');
