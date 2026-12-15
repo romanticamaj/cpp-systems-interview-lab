@@ -54,7 +54,11 @@ window.COURSE = {
         },
         {
           "q": "shared_ptr 是 thread-safe，就能隨便修改裡面的物件？",
-          "a": "不行。不同 shared_ptr 實例可安全操作其共同控制區，不代表被指向的物件可以無同步修改；同一 shared_ptr 物件的衝突修改也需同步。"
+          "a": "不行。「shared_ptr 的 ownership／reference counting 是 thread-safe」必須加上條件：不同 threads 各自操作不同的 shared_ptr 實例，即使共同擁有同一物件，控制區的引用計數仍會正確同步。請分成三層看：① 共用控制區：令 a = make_shared<int>(42)、b = a，兩個 threads 分別執行 a.reset()、b.reset() 是安全的。② 同一個 shared_ptr 變數：一個 thread 執行 a.reset()，另一個同時複製 a，仍有未同步的衝突存取；需 mutex，或在 C++20 使用 atomic<shared_ptr<T>> 管理該指標變數。③ 被管理物件：兩個 threads 同時執行 ++*a、++*b，修改的是同一個普通 int，仍會 data race；要另外同步。若物件保持存活，且沒有其他 thread 同時修改，同時讀取 *a、*b 則可安全進行。"
+        },
+        {
+          "q": "為什麼還要強調 shared_ptr 的 ownership 管理是 thread-safe？",
+          "a": "因為不同擁有者可能在不同 threads 同時取得或放棄 ownership，卻共同更新同一控制區。若引用計數沒有同步，更新可能遺失，造成物件未釋放、過早釋放等生命週期錯誤。shared_ptr 處理的是這部分：正確管理強引用數，並在最後一個 shared owner 放棄 ownership 時銷毀被管理物件。它沒有替物件內部資料加鎖，也沒有讓同一個 shared_ptr 變數的衝突操作自動安全。面試可說：「不同 shared_ptr 實例之間的 shared ownership 管理安全；同一指標變數與被指向物件的衝突存取，需分別處理同步。」"
         }
       ],
       "sources": [
