@@ -2,6 +2,8 @@
 
 ## Item 5 — 優先使用 auto
 
+> Keywords: `auto`, `closure`, `std::function`, `type mismatch`, `uninitialized variable`
+
 ```cpp
 int raw;                     // 可能忘了初始化
 // auto raw2;                // 編譯失敗：auto 強制要有初值
@@ -23,6 +25,8 @@ std::function<bool(const Job&, const Job&)> less2 = less;
 ```
 
 ## Item 6 — auto 推導出非預期型別時，明確指定
+
+> Keywords: `proxy class`, `std::vector<bool>`, `expression template`, `static_cast`
 
 ```cpp
 std::vector<bool> flags();

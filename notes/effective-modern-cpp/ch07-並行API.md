@@ -2,6 +2,8 @@
 
 ## Item 35 — 優先 task-based 而非 thread-based
 
+> Keywords: `std::async`, `std::thread`, `task-based`, `thread-based`, `oversubscription`, `load balancing`
+
 ```cpp
 int decode(int id);
 
@@ -20,6 +22,8 @@ int r = fut.get();                         // 拿得到回傳值，例外也會�
 ```
 
 ## Item 36 — 需要非同步時，明確指定 launch::async
+
+> Keywords: `std::launch::async`, `std::launch::deferred`, `launch policy`, `wait_for`
 
 ```cpp
 auto f1 = std::async(work);      // 預設 = async | deferred，由實作決定
@@ -40,6 +44,8 @@ auto spawn(F&& f, A&&... a) {
 ```
 
 ## Item 37 — 讓 std::thread 在所有路徑都 unjoinable
+
+> Keywords: `joinable`, `unjoinable`, `std::thread`, `RAII`, `join`, `detach`
 
 ```cpp
 void run() {
@@ -66,6 +72,8 @@ std::jthread jt([](std::stop_token st) {   // C++20：解構時 request_stop + j
 
 ## Item 38 — 注意 future 的 destructor 行為
 
+> Keywords: `shared state`, `std::future`, `std::packaged_task`, `destructor blocking`
+
 ```cpp
 {
     auto f = std::async(std::launch::async, slowWork);
@@ -89,6 +97,8 @@ t.join();                                   // 因為 thread 的 join / detach �
 
 ## Item 39 — 一次性事件通知可用 void future
 
+> Keywords: `std::promise`, `void future`, `condition variable`, `spurious wakeup`, `event communication`
+
 ```cpp
 // 作法 1：condition_variable，需要 mutex + predicate，處理 spurious wakeup 與漏接通知
 std::unique_lock<std::mutex> lk(m);
@@ -110,6 +120,8 @@ worker.join();
 ```
 
 ## Item 40 — 並行用 atomic，特殊記憶體用 volatile
+
+> Keywords: `std::atomic`, `volatile`, `memory-mapped I/O`, `special memory`, `code reordering`
 
 ```cpp
 std::atomic<int> hits{0};

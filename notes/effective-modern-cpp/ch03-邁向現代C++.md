@@ -2,6 +2,8 @@
 
 ## Item 7 — 區分 () 與 {} 初始化
 
+> Keywords: `braced initialization`, `uniform initialization`, `narrowing conversion`, `most vexing parse`, `std::initializer_list`
+
 ```cpp
 double d = 3.7;
 int a(d);                // 靜靜截斷
@@ -28,6 +30,8 @@ Opt o3{};                // 空大括號 = default ctor（此例沒有，於是�
 
 ## Item 8 — 用 nullptr，不用 0 或 NULL
 
+> Keywords: `nullptr`, `std::nullptr_t`, `NULL`, `overload resolution`
+
 ```cpp
 void route(int id);
 void route(void* ctx);
@@ -45,6 +49,8 @@ locked(m, open, nullptr);  // P = std::nullptr_t -> OK
 
 ## Item 9 — 優先使用 alias declaration
 
+> Keywords: `alias declaration`, `alias template`, `typedef`, `type traits`, `dependent type`
+
 ```cpp
 typedef void (*OnDone1)(int, const std::string&);   // 名字藏在中間
 using OnDone2 = void (*)(int, const std::string&);  // 好讀
@@ -61,6 +67,8 @@ template <class T> struct Holder {
 ```
 
 ## Item 10 — 優先使用 scoped enum
+
+> Keywords: `scoped enum`, `unscoped enum`, `enum class`, `underlying type`, `forward declaration`
 
 ```cpp
 enum Level { low, high };            // low / high 外洩到外圍 scope
@@ -82,6 +90,8 @@ std::get<toU(FieldC::name)>(rec);    // scoped 的寫法；C++23 有 std::to_und
 
 ## Item 11 — 用 deleted function，不用未定義的 private
 
+> Keywords: `deleted function`, `= delete`, `overload resolution`, `template instantiation`
+
 ```cpp
 class Lease {
 public:
@@ -102,6 +112,8 @@ template <> void store<char>(char*) = delete;
 ```
 
 ## Item 12 — 覆寫函式要加 override
+
+> Keywords: `override`, `final`, `reference qualifier`, `contextual keyword`
 
 ```cpp
 struct Node {
@@ -129,6 +141,8 @@ public:
 
 ## Item 13 — 優先使用 const_iterator
 
+> Keywords: `const_iterator`, `cbegin`, `cend`, `non-member function`
+
 ```cpp
 std::vector<int> v{1, 3, 5};
 auto it = std::find(v.cbegin(), v.cend(), 3);  // C++11：取得 const_iterator 很容易
@@ -143,6 +157,8 @@ void insertBefore(C& c, const T& target, const T& val) {
 ```
 
 ## Item 14 — 不會丟例外就標 noexcept
+
+> Keywords: `noexcept`, `move_if_noexcept`, `strong guarantee`, `wide contract`, `narrow contract`
 
 ```cpp
 class Chunk {
@@ -164,6 +180,8 @@ void swapAll(Chunk& a, Chunk& b) noexcept(noexcept(swap(a, b)));   // 條件式
 ```
 
 ## Item 15 — 能用 constexpr 就用
+
+> Keywords: `constexpr`, `compile-time constant`, `literal type`, `integral constant expression`
 
 ```cpp
 constexpr int kRows = 4;                        // constexpr 物件：編譯期已知的 const
@@ -193,6 +211,8 @@ static_assert(clk.period() == 0.02);
 
 ## Item 16 — 讓 const 成員函式 thread-safe
 
+> Keywords: `const member function`, `thread safety`, `mutable`, `std::mutex`, `std::atomic`
+
 ```cpp
 class Route {
 public:
@@ -219,6 +239,8 @@ public:
 ```
 
 ## Item 17 — 了解特殊成員函式的產生規則
+
+> Keywords: `special member functions`, `Rule of Three`, `move constructor`, `= default`
 
 ```cpp
 // move 操作只在「沒有宣告 copy 操作、move 操作、destructor」時才自動產生

@@ -2,6 +2,8 @@
 
 ## Item 31 — 避免預設捕捉模式
 
+> Keywords: `default capture mode`, `by-reference capture`, `by-value capture`, `this pointer`, `dangling`
+
 ```cpp
 std::vector<std::function<bool(int)>> rules;
 
@@ -31,6 +33,8 @@ void bump() {
 
 ## Item 32 — 用 init capture 把物件搬進 closure
 
+> Keywords: `init capture`, `generalized lambda capture`, `move into closure`, `std::bind`
+
 ```cpp
 auto buf = std::make_unique<Frame>();
 auto job = [buf = std::move(buf)] { buf->encode(); };   // 左邊是 closure 的成員，右邊是外層變數
@@ -53,6 +57,8 @@ auto job3 = std::bind([](const std::unique_ptr<Frame>& f) { f->encode(); },
 
 ## Item 33 — 在 generic lambda 中用 decltype 搭配 forward
 
+> Keywords: `generic lambda`, `decltype`, `std::forward`, `auto&&`, `variadic`
+
 ```cpp
 auto relay = [](auto&& x) { return handle(std::forward<decltype(x)>(x)); };
 // 沒有 T 可用，改用 decltype(x)：
@@ -69,6 +75,8 @@ auto relay20 = []<class T>(T&& x) { return handle(std::forward<T>(x)); };
 ```
 
 ## Item 34 — 優先使用 lambda 而非 std::bind
+
+> Keywords: `std::bind`, `lambda`, `placeholder`, `closure`, `readability`
 
 ```cpp
 using Clock = std::chrono::steady_clock;

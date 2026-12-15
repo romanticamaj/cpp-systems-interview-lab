@@ -2,6 +2,8 @@
 
 ## Item 49 — 了解 new-handler 的行為
 
+> Keywords: `new-handler`, `set_new_handler`, `bad_alloc`, `nothrow new`, `CRTP`
+
 ```cpp
 void onOom() {
     static bool released = false;
@@ -37,6 +39,8 @@ auto* p = new (std::nothrow) Frame2;
 
 ## Item 50 — 什麼時候值得替換 new / delete
 
+> Keywords: `custom operator new`, `alignment`, `overrun`, `underrun`, `memory pool`
+
 ```cpp
 // 常見理由：
 //   偵錯      越界寫入、重複釋放、洩漏追蹤
@@ -58,6 +62,8 @@ void* debugAlloc(std::size_t n) {
 ```
 
 ## Item 51 — 寫 new / delete 要遵守慣例
+
+> Keywords: `operator new`, `operator delete`, `infinite loop`, `zero-byte request`, `new-handler`
 
 ```cpp
 class Cell {
@@ -83,6 +89,8 @@ public:
 ```
 
 ## Item 52 — 有 placement new 就要有對應的 placement delete
+
+> Keywords: `placement new`, `placement delete`, `constructor exception`, `name hiding`
 
 ```cpp
 class Node {
