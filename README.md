@@ -95,7 +95,13 @@ PLAYWRIGHT_MODULE=/absolute/path/to/node_modules/playwright node tests/browser.c
 
 實際固定 commit 見 `content/sources.json`、`.gitmodules` 與 HTML 的來源頁。上游檔案未修改；HTML 的 GitHub 連結固定到 commit，避免之後章節路徑漂移。
 
-未來若將本專案發布成 Git repo，其他機器可使用 `git clone --recurse-submodules <本專案網址>`。已有 checkout 可執行：
+其他機器可連同教材 submodules 一起下載：
+
+```bash
+git clone --recurse-submodules https://github.com/romanticamaj/cpp-systems-interview-lab.git
+```
+
+已有 checkout 可執行：
 
 ```bash
 git submodule update --init --recursive
