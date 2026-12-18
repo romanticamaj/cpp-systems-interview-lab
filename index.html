@@ -4,34 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122d49">
-  <meta name="description" content="以程式碼、invariant 與推演練習，學會 C++ 並行、物件設計與即時系統的面試核心觀念。">
-  <title>C++ Systems Interview Lab｜系統面試實作課</title>
+  <meta name="description" content="繁體中文 C++ 系統面試學習工作台：12 課互動實作、Effective C++ 系列 132 個 item、主題索引與可追溯的教材來源。">
+  <title>C++ Systems Interview Lab｜專案總覽</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/course.js"></script>
+  <script defer src="assets/library.js"></script>
   <script defer src="assets/state.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到課程內容</a>
   <header class="mobile-header">
-    <a href="#roadmap">C++ Systems Lab</a>
-    <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">課程目錄</button>
+    <a href="#home">C++ Systems Lab</a>
+    <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">開啟目錄</button>
   </header>
-  <aside id="sidebar" class="sidebar" aria-label="課程導覽">
-    <a class="brand" href="#roadmap"><span class="brand-mark" aria-hidden="true">{ }</span><span>C++ Systems<br><strong>Interview Lab</strong></span></a>
+  <aside id="sidebar" class="sidebar" aria-label="專案與課程目錄">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">{ }</span><span>C++ Systems<br><strong>Interview Lab</strong></span></a>
     <p class="sidebar-description">從程式推理，到清楚作答。</p>
-    <a class="overview-link" href="#roadmap">學習路線與使用方式</a>
-    <div class="progress-block"><div><span>完成練習</span><strong id="progress-text">0 / 12</strong></div><progress id="course-progress" max="12" value="0" aria-label="完成課程數"></progress><small>完成勾選是自己的學習紀錄。</small></div>
+    <nav class="project-nav" aria-label="專案導覽">
+      <a href="#home">專案總覽</a>
+      <a href="#search">搜尋課程與筆記</a>
+      <a href="#roadmap">12 課實作路線</a>
+      <a href="#notes">Effective C++ 系列筆記</a>
+      <a href="#topics">依主題交叉閱讀</a>
+      <a href="#guide">使用與練習指南</a>
+      <a href="#sources">教材來源與版本</a>
+    </nav>
+    <nav id="book-nav" aria-label="筆記系列"></nav>
+    <div class="progress-block"><div><span>實作課程進度</span><strong id="progress-text">0 / 12</strong></div><progress id="course-progress" max="12" value="0" aria-label="完成課程數"></progress><small>只記錄 12 課練習，不包含筆記閱讀。</small></div>
     <nav id="lesson-nav" aria-label="依序學習"></nav>
-    <div class="sidebar-bottom"><a href="#sources">教材來源與版本</a><span>本機閱讀 · C++17 · 繁體中文</span></div>
+    <div class="sidebar-bottom"><a href="https://github.com/romanticamaj/cpp-systems-interview-lab" target="_blank" rel="noopener">GitHub repository</a><span>離線閱讀 · 繁體中文</span></div>
   </aside>
   <div class="page">
-    <header class="topbar"><span id="breadcrumb">學習路線</span><div><button id="interview-toggle" aria-pressed="false">口述練習模式</button><a href="README.md" class="readme-link">使用說明</a></div></header>
+    <header class="topbar"><span id="breadcrumb">專案總覽</span><div><button id="interview-toggle" aria-pressed="false" hidden>口述練習模式</button><a href="#guide" class="readme-link">使用指南</a></div></header>
     <main id="main" tabindex="-1"></main>
     <footer class="page-footer"><span>先定義合約，再證明操作。</span><a href="#sources">來源、授權與驗證範圍</a></footer>
   </div>
   <div id="status" class="status" role="status" aria-live="polite"></div>
-  <noscript><p class="no-script">本頁的逐課導覽需要 JavaScript。可直接閱讀 content/lessons.json、README.md 和 exercises/ 下的程式碼。</p></noscript>
+  <noscript><p class="no-script">互動閱讀需要 JavaScript。請開啟 <a href="README.md">專案說明</a>、<a href="notes/README.md">筆記總目錄</a>，或閱讀 content/lessons.json 與 exercises/ 下的程式碼。</p></noscript>
 </body>
 </html>

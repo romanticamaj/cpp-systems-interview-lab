@@ -1,0 +1,15 @@
+{
+  "books": [
+    {"id": "effective-cpp", "title": "Effective C++", "edition": "第三版", "items": 55, "description": "從建構、資源管理到介面設計，建立 C++ 物件模型與日常設計的判斷基礎。", "context": "以 C++98/03 時代的議題為背景；閱讀時對照現代 C++ 的 RAII、智慧指標與特殊成員函式。"},
+    {"id": "more-effective-cpp", "title": "More Effective C++", "edition": "35 個設計與效率議題", "items": 35, "description": "深入轉型、例外安全、效率與物件技術，練習說明設計背後的成本與取捨。", "context": "部分技巧反映早期 C++ 的限制；以歷史脈絡理解，再評估現代標準與程式庫的替代方案。"},
+    {"id": "effective-modern-cpp", "title": "Effective Modern C++", "edition": "C++11 / C++14", "items": 42, "description": "串起型別推導、智慧指標、move、Lambda 與並行 API，補齊現代 C++ 的語義。", "context": "書籍主軸是 C++11/14；筆記可能對照較新語法，請留意各段註解與版本條件。"}
+  ],
+  "topics": [
+    {"title": "生命週期與 ownership", "question": "誰擁有物件？什麼時候可以銷毀？", "lessons": ["01-lifetime", "03-mutex"], "chapters": ["effective-cpp/ch03", "effective-modern-cpp/ch04"]},
+    {"title": "物件模型與介面設計", "question": "複製、繼承與 dispatch 各自承諾了什麼？", "lessons": ["06-concurrent-api", "08-inheritance", "09-crtp"], "chapters": ["effective-cpp/ch02", "effective-cpp/ch04", "effective-cpp/ch06", "more-effective-cpp/ch05"]},
+    {"title": "型別、模板與值類別", "question": "推導出的型別與實際呼叫是否符合預期？", "lessons": ["09-crtp"], "chapters": ["effective-cpp/ch07", "effective-modern-cpp/ch01", "effective-modern-cpp/ch02", "effective-modern-cpp/ch05"]},
+    {"title": "並行與同步", "question": "共享狀態如何轉移？哪些操作需要成為同一個 transaction？", "lessons": ["02-races", "03-mutex", "04-deadlock", "05-cv", "07-atomics", "12-capstone"], "chapters": ["effective-modern-cpp/ch07"]},
+    {"title": "例外與效率取捨", "question": "失敗後保留什麼狀態？效率成本有沒有量測證據？", "lessons": ["06-concurrent-api", "09-crtp"], "chapters": ["more-effective-cpp/ch03", "more-effective-cpp/ch04", "effective-cpp/ch05"]},
+    {"title": "即時系統與平台限制", "question": "可阻塞嗎？最壞時間與中斷情境是否符合合約？", "lessons": ["10-realtime", "11-isr", "12-capstone"], "chapters": []}
+  ]
+}

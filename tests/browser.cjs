@@ -18,11 +18,64 @@ const { pathToFileURL } = require('node:url');
   const go = async hash => {
     await page.goto(url + hash);
     await page.waitForFunction(h => {
+      if (h === '' || h === '#home') return Boolean(document.querySelector('.home-head'));
+      if (h.startsWith('#notes/')) return Boolean(document.querySelector('.note-item') || document.querySelector('.chapter-list'));
+      if (h === '#notes') return Boolean(document.querySelector('.book-section'));
+      if (h.startsWith('#search')) return Boolean(document.querySelector('#search-results'));
+      if (h === '#topics') return Boolean(document.querySelector('.topic-section'));
+      if (h === '#guide') return Boolean(document.querySelector('.command-block'));
+      if (h === '#unknown') return document.querySelector('h1')?.textContent === '這個閱讀位置不存在。';
       if (h === '#roadmap') return Boolean(document.querySelector('.route-list'));
       if (h === '#sources') return Boolean(document.querySelector('.repo-block'));
       return document.querySelector('.lesson-link[aria-current="page"]')?.getAttribute('href') === (h === '#unknown' ? '#01-lifetime' : h);
     }, hash);
   };
+  await go('');
+  assert.equal(await page.locator('.project-nav a[aria-current=page]').getAttribute('href'), '#home');
+  assert.equal(await page.locator('#interview-toggle').isVisible(), false);
+  await page.screenshot({ path: path.join(root, 'build/desktop-home.png'), fullPage: true });
+  await page.locator('#library-search').fill('shared_ptr');
+  await page.locator('.search-form button').click();
+  await page.locator('.search-results').waitFor();
+  assert.ok(await page.locator('.search-results li').count() >= 3);
+  await page.locator('#search-kind').selectOption('lesson');
+  assert.ok(await page.locator('.search-results li').count() >= 1);
+  await page.locator('#search-kind').selectOption('note');
+  assert.ok(await page.locator('.search-results li').count() >= 1);
+  await page.locator('#library-search').fill('<img src=x onerror=alert(1)>');
+  assert.equal(await page.locator('.empty-results').count(), 1);
+  await page.locator('#library-search').fill('');
+  assert.equal(await page.locator('.search-results li').count(), 0);
+  await go('#search/condition%20variable');
+  assert.ok(await page.locator('.search-results li').count() >= 1);
+  await page.screenshot({ path: path.join(root, 'build/desktop-search.png'), fullPage: true });
+  await go('#notes');
+  assert.equal(await page.locator('.book-section').count(), 3);
+  assert.equal(await page.locator('.chapter-list li').count(), 23);
+  const chapters = await page.evaluate(() => window.LIBRARY.chapters);
+  for (const c of chapters) {
+    await go('#notes/' + c.id);
+    assert.equal(await page.locator('.note-item').count(), c.items.length, c.id);
+    const displayed = await page.locator('.note-item pre code').evaluateAll(nodes => nodes.map(n => [...n.querySelectorAll('.code-line')].map(line => {
+      const clone = line.cloneNode(true); clone.querySelector('.line-no').remove(); return clone.textContent === ' ' ? '' : clone.textContent;
+    }).join('\n')));
+    assert.deepEqual(displayed.map(s => s.trimEnd()), c.items.flatMap(i => i.blocks.filter(b => b.kind === 'code').map(b => b.text.trimEnd())), c.id + ' source fidelity');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, c.id + ' desktop overflow');
+  }
+  await go('#notes/effective-modern-cpp/ch04/item-18');
+  assert.equal(await page.locator('#item-18').evaluate(n => Math.abs(n.getBoundingClientRect().top - 25) < 3), true);
+  await page.locator('.item-toc a').last().click();
+  await page.waitForFunction(() => location.hash.endsWith('/item-22'));
+  await page.goBack();
+  await page.waitForFunction(() => location.hash.endsWith('/item-18'));
+  await page.screenshot({ path: path.join(root, 'build/desktop-note.png'), fullPage: true });
+  await go('#topics');
+  assert.equal(await page.locator('.topic-section').count(), 6);
+  const topicLinks = await page.locator('.topic-section a').evaluateAll(nodes => nodes.map(n => n.hash));
+  for (const link of topicLinks) await go(link);
+  await go('#guide');
+  const guideLinks = await page.locator('#main a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')).filter(h => h && !h.startsWith('#') && !h.startsWith('http')));
+  for (const link of guideLinks) assert.ok(fs.existsSync(path.join(root, link)), link);
   await go('#roadmap');
   assert.equal(await page.locator('#lesson-nav .lesson-link').count(), 12);
   await page.screenshot({ path: path.join(root, 'build/desktop-roadmap.png'), fullPage: true });
@@ -65,12 +118,21 @@ const { pathToFileURL } = require('node:url');
   assert.equal(await page.locator('#sim-count').textContent(), '0');
   await page.screenshot({ path: path.join(root, 'build/desktop-lesson.png'), fullPage: true });
   await go('#unknown');
-  assert.equal(await page.locator('.lesson-link[aria-current="page"]').getAttribute('href'), '#01-lifetime');
+  assert.equal(await page.locator('h1').textContent(), '這個閱讀位置不存在。');
   await page.setViewportSize({ width: 390, height: 844 });
   for (const id of ids) {
     await go('#' + id);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, id + ' mobile overflow');
   }
+  for (const hash of ['#home', '#notes', '#topics', '#guide', '#search/shared_ptr', ...chapters.map(c => '#notes/' + c.id)]) {
+    await go(hash);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, hash + ' mobile overflow');
+  }
+  await go('#home');
+  await page.screenshot({ path: path.join(root, 'build/mobile-home.png'), fullPage: true });
+  await go('#notes/effective-modern-cpp/ch04/item-18');
+  await page.locator('#main').focus();
+  await page.screenshot({ path: path.join(root, 'build/mobile-note.png'), fullPage: true });
   await go('#08-inheritance');
   assert.equal(await page.locator('#sidebar').isVisible(), false);
   await page.locator('#menu-toggle').click();
@@ -91,6 +153,6 @@ const { pathToFileURL } = require('node:url');
   assert.equal(await deniedPage.locator('.storage-warning').count(), 1);
   assert.deepEqual(errors, []);
   assert.deepEqual(remote, []);
-  console.log('PASS: file:// offline, all 12 desktop/mobile lessons, persistence, denied storage, skip, copy fallback, simulator, interview mode, navigation, local links; no page errors or remote requests.');
+  console.log('PASS: project portal, 23 note chapters with source fidelity, item links, search, topics, guide, file:// offline, all 12 desktop/mobile lessons, persistence, denied storage, skip, copy fallback, simulator, interview mode, navigation, local links; no page errors or remote requests.');
   await browser.close();
 })().catch(error => { console.error(error); process.exit(1); });

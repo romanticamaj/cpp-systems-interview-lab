@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+from build_library import library_data, bundle as library_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build'
@@ -47,11 +48,16 @@ def verify_content():
     for asset in re.findall(r'(?:src|href)="(assets/[^\"]+)"', html):
         assert (ROOT / asset).is_file(), asset
     assert not re.search(r'<(?:script|link)[^>]+(?:src|href)="https?://', html)
+    library = library_data()
+    assert (ROOT / 'assets/library.js').read_text() == library_bundle(library), 'Stale notes bundle: run scripts/build_library.py'
+    assert len(library['chapters']) == 23
+    assert sum(len(c['items']) for c in library['chapters']) == 132
+    print('library: 3 books, 23 chapters, 132 items, Markdown fidelity and topic links passed')
     print('content: 12 lessons, displayed source fidelity, pinned paths, 5 gitlinks and offline assets passed')
 
 def main():
     verify_content()
-    for file in ['assets/course.js', 'assets/state.js', 'assets/app.js']:
+    for file in ['assets/course.js', 'assets/library.js', 'assets/state.js', 'assets/app.js']:
         run(['node', '--check', file])
     run(['node', 'tests/state.test.cjs'])
     compiler = os.environ.get('CXX') or shutil.which('c++')

@@ -3,6 +3,7 @@
 import json
 import subprocess
 from pathlib import Path
+from build_library import build as build_library
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     'ccia': ('C++ Concurrency in Action, 2nd ed.', 'anthonywilliams/ccia_code_samples', '作者官方', 'Boost Software License 1.0；見 upstream README'),
@@ -33,5 +34,6 @@ def build():
     (ROOT / 'assets/course.js').write_text('window.COURSE = ' + json.dumps(payload, ensure_ascii=False, indent=2) + ';\n')
     (ROOT / 'content/sources.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     print(f'Built {len(lessons)} lessons, {len(manifest)} pinned repositories')
+    build_library()
 if __name__ == '__main__':
     build()
